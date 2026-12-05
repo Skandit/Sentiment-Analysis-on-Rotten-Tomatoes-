@@ -1,0 +1,14 @@
+# Trained models (run.sh retrains them)
+models/
+checkpoint-*/
+
+# Python / environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
