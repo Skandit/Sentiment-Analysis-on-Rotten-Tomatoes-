@@ -1,0 +1,454 @@
+===============================================================================
+ COMP 451 - PROJECT #1 - TEAM GUIDE
+ Sentiment Analysis on Rotten Tomatoes (4 people)
+ FINAL DEADLINE: December 7, 2026 - 23:59   (our target: submit by 20:00)
+===============================================================================
+
+Fill in names:
+  Person 1 - Data & Integration Lead ............ ____________________
+  Person 2 - Model1 (BPE) + training script ..... ____________________
+  Person 3 - Model2 (char tokenizer) + Model3 ... ____________________
+  Person 4 - Pipeline / Evaluation + Results .... ____________________
+  EVERYONE - Report + Demo Video (done together, see Part 3)
+
+Grading reminder: Code 65 pts | Demo video 25 pts | Report 10 pts.
+The instructor WILL run our code. If run.sh fails, we have to do a live demo.
+Late: -30 pts (day 1), -50 pts (day 2). Plagiarism = 0. Write your own code.
+
+
+-------------------------------------------------------------------------------
+ PART 0 - DECISIONS (FINAL, DO NOT CHANGE WITHOUT TELLING EVERYONE)
+-------------------------------------------------------------------------------
+Task     : Sentiment Analysis (binary: negative / positive)
+Dataset  : rotten_tomatoes  (HF id: "cornell-movie-review-data/rotten_tomatoes")
+           train 8530 + validation 1066 + test 1066 = 10662 sentences
+Model1   : small BERT trained FROM SCRATCH + BPE (subword) tokenizer
+Model2   : small BERT trained FROM SCRATCH + CHARACTER-level tokenizer
+Model3   : distilbert-base-uncased-finetuned-sst-2-english, fine-tuned
+Framework: PyTorch + Hugging Face transformers / datasets / tokenizers
+Seed     : 42 everywhere (random, numpy, torch, Trainer)
+
+
+-------------------------------------------------------------------------------
+ PART 1 - SHARED CONVENTIONS (EVERYONE MUST FOLLOW THESE)
+-------------------------------------------------------------------------------
+
+1.1 Folder layout (all paths RELATIVE to the project root)
+
+    nlp_project/
+    |-- run.sh                  <- runs everything (Person 1)
+    |-- requirements.txt        <- (Person 1)
+    |-- README.md               <- how to run (Person 1)
+    |-- src/
+    |   |-- prepare_data.py     <- (Person 1)
+    |   |-- tokenizer_utils.py  <- build_bpe_tokenizer (P2), build_char_tokenizer (P3)
+    |   |-- train.py            <- Model1 + Model2 training (Person 2)
+    |   |-- fine_tune.py        <- Model3 (Person 3)
+    |   |-- pipeline.py         <- inference + metrics (Person 4)
+    |   |-- summarize_results.py<- results table for all 3 models (Person 4)
+    |-- data/
+    |   |-- dataset1.csv        <- training data (10412 rows)
+    |   |-- dataset2.csv        <- final test data (250 rows)
+    |-- models/
+    |   |-- model1/             <- BPE model + tokenizer
+    |   |-- model2/             <- char model + tokenizer
+    |   |-- model3/             <- fine-tuned distilbert + tokenizer
+    |-- outputs/
+    |   |-- model1_predictions.json
+    |   |-- model2_predictions.json
+    |   |-- model3_predictions.json
+    |   |-- results_summary.md
+    |-- report/
+        |-- report.pdf          <- (everyone)
+        |-- video_link.txt      <- (everyone)
+
+1.2 Data format
+    CSV, UTF-8, header row, exactly two columns:   text,label
+    label is an integer: 0 = negative, 1 = positive
+
+1.3 Labels (IDENTICAL in every model's config.json)
+    id2label = {0: "NEGATIVE", 1: "POSITIVE"}
+    label2id = {"NEGATIVE": 0, "POSITIVE": 1}
+    (distilbert-sst2 already uses exactly this, so Model3 needs no change.)
+
+1.4 Data split rule
+    Dataset2 (test) = 250 random samples, held out, NEVER used in training.
+    Dataset1        = the remaining 10412 samples.
+    Inside each training script, Dataset1 is split:
+        85% train  (~8850)   /   15% validation (~1562),  seed 42
+    Use:  datasets.Dataset.train_test_split(test_size=0.15, seed=42)
+
+1.5 Command-line arguments (use argparse, exactly these names)
+    train.py      --dataset_path --model_save_path --tokenizer_type {bpe,char}
+                  --num_train_epochs --batch_size --learning_rate --max_length
+    fine_tune.py  --dataset_path --model_save_path --base_model
+                  --num_train_epochs --batch_size --learning_rate --max_length
+    pipeline.py   --model_load_path --input_file --output_file --batch_size
+    Every argument has a sensible default so a script runs with no arguments.
+
+1.6 Tokenizer interface (src/tokenizer_utils.py)
+    def build_bpe_tokenizer(texts, vocab_size=8000, max_length=128)
+        -> PreTrainedTokenizerFast                         (Person 2)
+    def build_char_tokenizer(texts, max_length=256)
+        -> PreTrainedTokenizerFast                         (Person 3)
+    Both use the SAME special tokens: [PAD] [UNK] [CLS] [SEP] [MASK]
+    train.py simply calls the right function based on --tokenizer_type.
+
+1.7 What a saved model folder must contain
+    model.save_pretrained(path) AND tokenizer.save_pretrained(path)
+    into the SAME folder. Test it with:
+        from transformers import pipeline
+        clf = pipeline("text-classification", model=path, tokenizer=path)
+        print(clf("a wonderful, moving film"))
+    If this line does not work, the model is NOT done.
+
+1.8 Code rules
+    - NO absolute paths (no C:\Users\..., no /home/...). Relative paths only.
+    - .py files only, NO Jupyter notebooks in the submission.
+    - Pick the device automatically:
+          device = "cuda" if torch.cuda.is_available() else "cpu"
+      The instructor may only have a CPU, so keep training time reasonable.
+    - Set the seed with transformers.set_seed(42).
+    - Commit small, working pieces to the shared repo (GitHub/GitLab).
+      Do NOT commit the models/ folder (add it to .gitignore).
+
+1.9 Communication
+    - Post in the group chat when your part is "DONE" (see the checklists).
+    - Blocked for more than 30 minutes? Ask the group right away.
+    - When your model finishes training, post: validation accuracy/F1,
+      training time, and your hyperparameters. We need these for the report.
+
+
+-------------------------------------------------------------------------------
+ PART 2 - TIMELINE / INTERNAL DEADLINES
+-------------------------------------------------------------------------------
+ Dec 5 (today)
+   - Person 1: repo + requirements.txt + data/dataset1.csv & dataset2.csv
+               pushed (TARGET: tonight)
+   - Persons 2, 3, 4: environment installed, first draft of your code
+ Dec 6
+   - 14:00  Model1, Model2, Model3 train and save correctly (short runs OK)
+   - 14:00  pipeline.py works on at least one model
+   - 18:00  Person 1 runs run.sh end to end; everyone fixes their bugs
+   - 22:00  Full final run done, outputs/*.json + results_summary.md ready
+ Dec 7
+   - 10:00-13:00  TEAM SESSION 1: write the report together (Part 3)
+   - 14:00-17:00  TEAM SESSION 2: record + edit the video together (Part 3)
+   - 17:00  Video uploaded, link in the report and in video_link.txt
+   - 19:00  Person 1 builds the zip, someone ELSE unzips it and runs it
+   - 20:00  SUBMIT on Blackboard (one submission, confirm in chat)
+
+
+===============================================================================
+ PERSON 1 - DATA & INTEGRATION LEAD
+===============================================================================
+You own: repo, requirements.txt, src/prepare_data.py, run.sh, README.md,
+         end-to-end testing, final zip + submission.
+
+Tasks
+ [ ] 1. Create the shared repo with the folder layout in 1.1 and a .gitignore
+        (models/, __pycache__/, .venv/, checkpoint-*/).
+ [ ] 2. requirements.txt: torch, transformers, datasets, tokenizers,
+        scikit-learn, pandas, numpy, accelerate. Once things work, pin the
+        versions everyone is actually using (pip freeze).
+ [ ] 3. src/prepare_data.py
+        - load_dataset("cornell-movie-review-data/rotten_tomatoes")
+        - concatenate train + validation + test (10662 rows)
+        - shuffle with seed 42
+        - first 250 rows  -> data/dataset2.csv
+        - remaining rows  -> data/dataset1.csv
+        - columns: text,label   (index=False)
+        - args: --output_dir (default "data"), --test_size (default 250)
+        - print the sizes and the label balance of both files
+ [ ] 4. Push data/dataset1.csv and data/dataset2.csv TONIGHT so the others
+        can start (they are small, it is fine to commit them).
+ [ ] 5. run.sh (see template below). Make it executable (chmod +x run.sh).
+ [ ] 6. README.md: requirements, setup (venv + pip install -r), how to run
+        (bash run.sh), where the outputs end up, expected runtime.
+ [ ] 7. Dec 6, 18:00: fresh clone -> fresh venv -> bash run.sh.
+        Report every failure to its owner. Repeat until it is clean.
+        Test on a second team member's machine if possible.
+ [ ] 8. Do the final full run (Dec 6, by 22:00) and push the outputs.
+ [ ] 9. Build the final zip (Part 5), then submit.
+
+run.sh template
+-----------------------------------------------------------------
+#!/usr/bin/env bash
+set -e
+cd "$(dirname "$0")"          # always run from the project root
+
+echo "=== 0) Preparing data ==="
+python src/prepare_data.py --output_dir data --test_size 250
+
+echo "=== 1) Training Model1 (BPE tokenizer) ==="
+python src/train.py \
+  --tokenizer_type bpe \
+  --dataset_path data/dataset1.csv \
+  --model_save_path models/model1 \
+  --num_train_epochs 5
+
+echo "=== 2) Training Model2 (char tokenizer) ==="
+python src/train.py \
+  --tokenizer_type char \
+  --dataset_path data/dataset1.csv \
+  --model_save_path models/model2 \
+  --num_train_epochs 5
+
+echo "=== 3) Fine-tuning Model3 (distilbert-sst2) ==="
+python src/fine_tune.py \
+  --base_model distilbert-base-uncased-finetuned-sst-2-english \
+  --dataset_path data/dataset1.csv \
+  --model_save_path models/model3 \
+  --num_train_epochs 2
+
+echo "=== 4) Pipeline on Dataset2 ==="
+for m in model1 model2 model3; do
+  python src/pipeline.py \
+    --model_load_path models/$m \
+    --input_file data/dataset2.csv \
+    --output_file outputs/${m}_predictions.json
+done
+
+echo "=== 5) Results summary ==="
+python src/summarize_results.py --outputs_dir outputs
+echo "=== Done. Results are in outputs/ ==="
+-----------------------------------------------------------------
+(Windows users: run it with Git Bash:  bash run.sh)
+
+DONE when: a fresh clone + pip install + bash run.sh produces all three
+JSON files + results_summary.md with no errors and no absolute paths.
+
+
+===============================================================================
+ PERSON 2 - MODEL1 (BPE) + TRAINING SCRIPT
+===============================================================================
+You own: src/train.py  and  build_bpe_tokenizer() in src/tokenizer_utils.py
+
+Tasks
+ [ ] 1. Create src/tokenizer_utils.py first (push it early, Person 3 adds to it).
+ [ ] 2. build_bpe_tokenizer(texts, vocab_size=8000, max_length=128)
+        - tokenizers library: models.BPE(unk_token="[UNK]")
+        - normalizer: Lowercase (+ optionally NFD/StripAccents)
+        - pre_tokenizer: Whitespace
+        - trainers.BpeTrainer(vocab_size=8000, special_tokens=
+              ["[PAD]","[UNK]","[CLS]","[SEP]","[MASK]"])
+        - tok.train_from_iterator(texts, trainer)
+        - post_processor: TemplateProcessing "[CLS] $A [SEP]"
+        - wrap: PreTrainedTokenizerFast(tokenizer_object=tok,
+              unk_token="[UNK]", pad_token="[PAD]", cls_token="[CLS]",
+              sep_token="[SEP]", mask_token="[MASK]",
+              model_max_length=max_length)
+ [ ] 3. train.py
+        - load data/dataset1.csv with datasets.load_dataset("csv", ...)
+        - train_test_split(test_size=0.15, seed=42) -> 85% / 15%
+        - build the tokenizer from the 85% TRAIN texts only
+          (bpe -> build_bpe_tokenizer, char -> build_char_tokenizer)
+        - tokenize with truncation=True, max_length; DataCollatorWithPadding
+ [ ] 4. Model: BertConfig(vocab_size=len(tokenizer), hidden_size=256,
+        num_hidden_layers=4, num_attention_heads=4, intermediate_size=1024,
+        max_position_embeddings=512, num_labels=2,
+        id2label=..., label2id=..., pad_token_id=tokenizer.pad_token_id)
+        -> BertForSequenceClassification(config)   (random init = from scratch)
+ [ ] 5. Trainer + TrainingArguments:
+        eval_strategy="epoch", save_strategy="epoch", save_total_limit=1,
+        load_best_model_at_end=True, metric_for_best_model="accuracy",
+        learning_rate ~5e-4 for from-scratch (try 1e-4..1e-3), batch 32,
+        3-5 epochs, seed=42, report_to="none".
+        compute_metrics returns accuracy + F1.
+ [ ] 6. Save: trainer.save_model(path) + tokenizer.save_pretrained(path),
+        then delete any leftover checkpoint-* folders inside path.
+ [ ] 7. Until Person 3's char tokenizer is ready, test with --tokenizer_type bpe.
+        Once it is ready, run --tokenizer_type char together with Person 3.
+ [ ] 8. Post Model1's validation accuracy/F1, training time and
+        hyperparameters in the group chat.
+
+Expected results: from scratch on ~9k sentences, about 60-75% accuracy is
+NORMAL. Don't worry if it's far below Model3.
+
+DONE when: models/model1 works with the pipeline() test in 1.7, train.py
+also works with --tokenizer_type char, and a CPU run takes < ~15 min.
+
+
+===============================================================================
+ PERSON 3 - MODEL2 (CHAR TOKENIZER) + MODEL3 (FINE-TUNING)
+===============================================================================
+You own: build_char_tokenizer() in src/tokenizer_utils.py, tuning of Model2,
+         src/fine_tune.py
+
+Part A - Model2: character-level tokenizer
+ [ ] 1. build_char_tokenizer(texts, max_length=256)
+        - vocab: the 5 special tokens first (ids 0..4):
+              [PAD] [UNK] [CLS] [SEP] [MASK]
+          then every unique character of the LOWERCASED train texts
+        - models.WordLevel(vocab, unk_token="[UNK]")
+        - normalizer: Lowercase
+        - pre_tokenizer: Split(Regex("."), behavior="isolated")
+          -> 1 character = 1 token (spaces become tokens too, which is fine)
+        - post_processor: TemplateProcessing "[CLS] $A [SEP]"
+        - wrap in PreTrainedTokenizerFast exactly like Person 2's BPE one
+ [ ] 2. Check the sentence lengths in characters and pick max_length so it
+        covers ~99% of sentences (rotten tomatoes sentences are short,
+        256 should be enough; verify!).
+ [ ] 3. Test: tokenizer("great film!") should give one id per character
+        plus [CLS] and [SEP]; save_pretrained + reload must work.
+ [ ] 4. Run  python src/train.py --tokenizer_type char ...  (Person 2's
+        script) and tune epochs / learning rate for Model2 if needed.
+        Tell Person 2 if train.py needs changes (e.g. a different default
+        max_length for char).
+ [ ] 5. Post Model2's validation accuracy/F1, training time and
+        hyperparameters in the group chat.
+
+Part B - Model3: fine_tune.py
+ [ ] 1. Load data/dataset1.csv and split 85/15 with seed 42 (same as train.py).
+ [ ] 2. AutoTokenizer.from_pretrained(base_model)
+        AutoModelForSequenceClassification.from_pretrained(base_model)
+        base_model default = "distilbert-base-uncased-finetuned-sst-2-english"
+        Check that model.config.id2label == {0:"NEGATIVE",1:"POSITIVE"}.
+ [ ] 3. Tokenize with truncation=True, max_length=128, DataCollatorWithPadding.
+ [ ] 4. Trainer: learning_rate 2e-5, batch 16-32, 2 epochs, weight_decay 0.01,
+        eval_strategy="epoch", save_total_limit=1, load_best_model_at_end=True,
+        seed=42, report_to="none", compute_metrics (accuracy + F1).
+ [ ] 5. Save the model + tokenizer to models/model3 (no extra checkpoints).
+ [ ] 6. Post Model3's validation accuracy/F1, training time and
+        hyperparameters in the group chat.
+
+DONE when: models/model2 and models/model3 both work with the pipeline()
+test in 1.7, and each CPU run finishes in reasonable time (if Model3 is too
+slow, use 1 epoch or a smaller max_length).
+
+
+===============================================================================
+ PERSON 4 - PIPELINE / EVALUATION + RESULTS
+===============================================================================
+You own: src/pipeline.py, src/summarize_results.py, the outputs/ format
+
+Part A - pipeline.py
+ [ ] 1. Args: --model_load_path --input_file --output_file --batch_size (32)
+ [ ] 2. Read the input CSV (text,label) with pandas.
+ [ ] 3. clf = pipeline("text-classification",
+                       model=args.model_load_path,
+                       tokenizer=args.model_load_path,
+                       device=0 if torch.cuda.is_available() else -1)
+        preds = clf(texts, batch_size=args.batch_size, truncation=True)
+ [ ] 4. Convert predicted label names to ids with clf.model.config.label2id,
+        so the same code works for all 3 models.
+ [ ] 5. Metrics with sklearn: accuracy, precision, recall, F1 (macro AND
+        per class), confusion matrix.
+ [ ] 6. Create the output folder if missing (os.makedirs(..., exist_ok=True)),
+        write JSON with indent=2, ensure_ascii=False, in THIS format:
+        {
+          "model_path": "models/model1",
+          "test_file": "data/dataset2.csv",
+          "num_samples": 250,
+          "metrics": {
+            "accuracy": 0.0,
+            "precision_macro": 0.0, "recall_macro": 0.0, "f1_macro": 0.0,
+            "per_class": {"NEGATIVE": {"precision":0,"recall":0,"f1":0},
+                          "POSITIVE": {"precision":0,"recall":0,"f1":0}},
+            "confusion_matrix": [[0,0],[0,0]]
+          },
+          "predictions": [
+            {"id": 0, "text": "...", "gold_label": "POSITIVE",
+             "predicted_label": "NEGATIVE", "score": 0.87}
+          ]
+        }
+ [ ] 7. Also print the metrics clearly to the console (looks good in the video).
+ [ ] 8. Until the real models exist, test with the base model directly:
+        --model_load_path distilbert-base-uncased-finetuned-sst-2-english
+
+Part B - summarize_results.py
+ [ ] 1. Arg: --outputs_dir (default "outputs")
+ [ ] 2. Read model1/2/3_predictions.json and write outputs/results_summary.md
+        with a table:  Model | Tokenizer | Accuracy | Precision | Recall | F1
+        and print the same table to the console.
+ [ ] 3. Also list ~3 misclassified examples per model (handy for the report's
+        error analysis).
+
+Part C - extra evaluation for the report (after pipeline.py works)
+ [ ] 1. Run pipeline.py on the ORIGINAL distilbert-sst2 (before fine-tuning)
+        on data/dataset2.csv, save as outputs/model3_base_predictions.json
+        -> gives us a "before vs after fine-tuning" comparison.
+
+DONE when: pipeline.py works for all three models/ folders, produces valid
+JSON, and summarize_results.py builds the table.
+
+
+===============================================================================
+ PART 3 - REPORT + DEMO VIDEO (EVERYONE TOGETHER, Dec 7)
+===============================================================================
+Before the sessions, each person prepares a short note on their own part:
+  - Person 1: dataset description, split sizes, how to run (setup + run.sh)
+  - Person 2: Model1 architecture, BPE vocab size, hyperparameters, val score
+  - Person 3: Model2 char vocab size + max_length, Model3 hyperparameters,
+              val scores
+  - Person 4: final results table + error examples + base-vs-fine-tuned number
+Put all notes in one shared doc (Google Docs) by Dec 7 09:30.
+
+SESSION 1 - REPORT (10:00-13:00), 1-2 pages, PDF
+ [ ] 1. Title, course, team members
+ [ ] 2. Task + dataset: rotten_tomatoes, 10662 sentences, binary labels,
+        split sizes (Dataset1 10412 -> 85% train / 15% val; Dataset2 250)
+ [ ] 3. Models: Model1 (BPE, from scratch), Model2 (char, from scratch),
+        Model3 (distilbert-sst2 fine-tuned) with key hyperparameters
+ [ ] 4. How to run: setup + bash run.sh + individual commands, expected
+        runtime, where the outputs are
+ [ ] 5. Results table on Dataset2 (from outputs/results_summary.md)
+        (+ base model before fine-tuning)
+ [ ] 6. Discussion: why the pretrained model wins (pretraining on huge data),
+        BPE vs char (meaningful subword units / shorter sequences vs no OOV
+        but longer sequences and harder to learn), a few error examples
+ [ ] 7. Video link
+ [ ] 8. Export -> report/report.pdf, check it is <= 2 pages
+
+SESSION 2 - DEMO VIDEO (14:00-17:00), 3-4 minutes, 25 points!
+ Everyone speaks for the part they built. Suggested flow:
+   0:00-0:30  Intro: team, task, dataset, the 3 models ............. Person 1
+   0:30-1:00  Code structure + data prep + run.sh ................... Person 1
+   1:00-1:45  TRAINING phase: Model1 + train.py, show training logs . Person 2
+   1:45-2:30  Model2 char tokenizer + Model3 fine-tuning logs ....... Person 3
+   2:30-3:15  TEST phase: pipeline.py running, open a JSON output ... Person 4
+   3:15-4:00  Results table + conclusion ............................ Person 4
+ [ ] 1. Record the training logs in advance (training is long); cut or
+        speed up the slow parts. Show that it starts from bash run.sh.
+ [ ] 2. Record the screen (OBS / Windows Game Bar / Zoom), edit to <= 4 min.
+ [ ] 3. Upload as UNLISTED to YouTube (or Drive with "anyone with link").
+        Open the link in a private window to check access.
+ [ ] 4. Put the link in report/video_link.txt AND in the report.
+
+
+-------------------------------------------------------------------------------
+ PART 4 - INTEGRATION CHECKLIST (Dec 6 evening, everyone)
+-------------------------------------------------------------------------------
+ [ ] git pull on a clean folder, new venv, pip install -r requirements.txt
+ [ ] bash run.sh runs top to bottom with no errors
+ [ ] models/model1, model2, model3 each contain config.json + weights +
+     tokenizer files
+ [ ] outputs/ contains 3 JSON files, each with metrics + 250 predictions,
+     and results_summary.md
+ [ ] search the code for "C:\", "/Users/", "/home/" -> must find nothing
+ [ ] no .ipynb files in the project
+ [ ] Dataset2 is never used in train.py / fine_tune.py (double check!)
+
+
+-------------------------------------------------------------------------------
+ PART 5 - FINAL SUBMISSION (Person 1, Dec 7 - target 20:00)
+-------------------------------------------------------------------------------
+ Zip name suggestion: COMP451_Project1_<TeamName>.zip
+ Include:
+   run.sh, requirements.txt, README.md
+   src/*.py
+   data/dataset1.csv, data/dataset2.csv
+   outputs/*.json, outputs/results_summary.md   (our final results)
+   report/report.pdf
+   report/video_link.txt     (LINK only, NOT the video file)
+ Models folder: include it ONLY if the zip stays under the Blackboard size
+   limit (check it!). run.sh retrains everything anyway.
+ Exclude: .venv/, __pycache__/, checkpoint-* folders, .git/
+
+ Before uploading: a DIFFERENT team member downloads the zip, unzips it,
+ and runs bash run.sh. Only then submit. Confirm the submission in the
+ group chat with a screenshot.
+
+===============================================================================
+ Good luck, team! Ask early, push often, submit early.
+===============================================================================
