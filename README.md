@@ -50,7 +50,7 @@ Dataset2 is never used for training.
 python src/prepare_data.py --output_dir data --test_size 250
 
 python src/train.py --tokenizer_type bpe  --dataset_path data/dataset1.csv --model_save_path models/model1 --num_train_epochs 5
-python src/train.py --tokenizer_type char --dataset_path data/dataset1.csv --model_save_path models/model2 --num_train_epochs 5
+python src/train.py --tokenizer_type char --dataset_path data/dataset1.csv --model_save_path models/model2 --num_train_epochs 30 --batch_size 16 --learning_rate 1e-4
 python src/fine_tune.py --base_model distilbert-base-uncased-finetuned-sst-2-english \
   --dataset_path data/dataset1.csv --model_save_path models/model3 --num_train_epochs 2
 
@@ -58,7 +58,7 @@ python src/pipeline.py --model_load_path models/model1 --input_file data/dataset
 python src/summarize_results.py --outputs_dir outputs
 ```
 
-Every script also runs with no arguments, using the defaults above.
+Every script also runs with no arguments. `train.py` defaults to BPE (5 epochs, batch size 32); selecting `--tokenizer_type char` defaults to 30 epochs, batch size 16, learning rate 1e-4 and max length 256. Explicit command-line arguments override these defaults. Training runtime depends on hardware.
 
 ## Outputs
 

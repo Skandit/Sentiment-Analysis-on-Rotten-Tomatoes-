@@ -35,12 +35,18 @@ def main():
     parser.add_argument("--dataset_path", default="data/dataset1.csv")
     parser.add_argument("--model_save_path", default=None)
     parser.add_argument("--tokenizer_type", choices=["bpe", "char"], default="bpe")
-    parser.add_argument("--num_train_epochs", type=int, default=5)
-    parser.add_argument("--batch_size", type=int, default=32)
+    parser.add_argument("--num_train_epochs", type=int, default=None, help="Default: 5 for BPE, 30 for characters")
+    parser.add_argument("--batch_size", type=int, default=None, help="Default: 32 for BPE, 16 for characters")
     parser.add_argument("--learning_rate", type=float, default=1e-4)
     parser.add_argument("--max_length", type=int, default=None)
 
     args = parser.parse_args()
+
+    if args.num_train_epochs is None:
+        args.num_train_epochs = 5 if args.tokenizer_type == "bpe" else 30
+
+    if args.batch_size is None:
+        args.batch_size = 32 if args.tokenizer_type == "bpe" else 16
 
     if args.max_length is None:
         args.max_length = 128 if args.tokenizer_type == "bpe" else 256

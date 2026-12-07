@@ -1,0 +1,1785 @@
+{
+  "model_path": "models/model3",
+  "test_file": "data/dataset2.csv",
+  "num_samples": 250,
+  "metrics": {
+    "accuracy": 0.912,
+    "precision_macro": 0.9135610766045549,
+    "recall_macro": 0.9103749357986646,
+    "f1_macro": 0.9114331723027376,
+    "per_class": {
+      "NEGATIVE": {
+        "precision": 0.8985507246376812,
+        "recall": 0.9393939393939394,
+        "f1": 0.9185185185185185
+      },
+      "POSITIVE": {
+        "precision": 0.9285714285714286,
+        "recall": 0.8813559322033898,
+        "f1": 0.9043478260869565
+      }
+    },
+    "confusion_matrix": [
+      [
+        124,
+        8
+      ],
+      [
+        14,
+        104
+      ]
+    ]
+  },
+  "predictions": [
+    {
+      "id": 0,
+      "text": "american chai encourages rueful laughter at stereotypes only an indian-american would recognize . and the lesson , in the end , is nothing new .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9306825995445251
+    },
+    {
+      "id": 1,
+      "text": "many a parent and their teen ( or preteen ) kid could bond while watching a walk to remember . so could young romantics out on a date .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.7980556488037109
+    },
+    {
+      "id": 2,
+      "text": "an original and highly cerebral examination of the psychopathic mind",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9965940117835999
+    },
+    {
+      "id": 3,
+      "text": "parker cannot sustain the buoyant energy level of the film's city beginnings into its country conclusion",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9530795812606812
+    },
+    {
+      "id": 4,
+      "text": "director david jacobson gives dahmer a consideration that the murderer never game his victims .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.7697212100028992
+    },
+    {
+      "id": 5,
+      "text": "has an uppity musical beat that you can dance to , but its energy can't compare to the wit , humor and snappy dialogue of the original . if i want music , i'll buy the soundtrack . if i want a real movie , i'll buy the criterion dvd .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.830032467842102
+    },
+    {
+      "id": 6,
+      "text": "one of creepiest , scariest movies to come along in a long , long time , easily rivaling blair witch or the others .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.7556409239768982
+    },
+    {
+      "id": 7,
+      "text": "it's not helpful to listen to extremist name-calling , regardless of whether you think kissinger was a calculating fiend or just a slippery self-promoter .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9782963991165161
+    },
+    {
+      "id": 8,
+      "text": "doug liman , the director of bourne , directs the traffic well , gets a nice wintry look from his locations , absorbs us with the movie's spycraft and uses damon's ability to be focused and sincere .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9957501888275146
+    },
+    {
+      "id": 9,
+      "text": "a fascinating , bombshell documentary that should shame americans , regardless of whether or not ultimate blame finally lies with kissinger . should be required viewing for civics classes and would-be public servants alike .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9465780854225159
+    },
+    {
+      "id": 10,
+      "text": "sometimes , fond memories should stay in the past : a lesson this film teaches all too well .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9077252149581909
+    },
+    {
+      "id": 11,
+      "text": "[a] mess .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9986146688461304
+    },
+    {
+      "id": 12,
+      "text": "a film of empty , fetishistic violence in which murder is casual and fun .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9883143901824951
+    },
+    {
+      "id": 13,
+      "text": "it isn't that stealing harvard is a horrible movieif only it were that grand a failure ! it's just that it's so not-at-all-good . and i expect much more from a talent as outstanding as director bruce mcculloch .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.983449399471283
+    },
+    {
+      "id": 14,
+      "text": "nothing in waking up in reno ever inspired me to think of its inhabitants as anything more than markers in a screenplay .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9703246355056763
+    },
+    {
+      "id": 15,
+      "text": "catch it . . . if you can !",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9195053577423096
+    },
+    {
+      "id": 16,
+      "text": "nicks and steinberg match their own creations for pure venality -- that's giving it the old college try .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9376605153083801
+    },
+    {
+      "id": 17,
+      "text": "it's a cool event for the whole family . maybe not a classic , but a movie the kids will want to see over and over again .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9229703545570374
+    },
+    {
+      "id": 18,
+      "text": "unspools like a highbrow , low-key , 102-minute infomercial , blending entrepreneurial zeal with the testimony of satisfied customers .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.792945921421051
+    },
+    {
+      "id": 19,
+      "text": "mib ii is a movie that makes it possible for the viewer to doze off for a few minutes or make several runs to the concession stand and/or restroom and not feel as if he or she has missed anything . that's because relatively nothing happens .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9690008163452148
+    },
+    {
+      "id": 20,
+      "text": "leigh succeeds in delivering a dramatic slap in the face that's simultaneously painful and refreshing .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9813243746757507
+    },
+    {
+      "id": 21,
+      "text": "a well-acted movie that simply doesn't gel .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9784595966339111
+    },
+    {
+      "id": 22,
+      "text": "although jackson is doubtless reserving the darkest hours for the return of the king , we long for a greater sense of urgency in the here and now of the two towers .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.5341708064079285
+    },
+    {
+      "id": 23,
+      "text": "well-meaning but inert .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9203526973724365
+    },
+    {
+      "id": 24,
+      "text": "an awkwardly contrived exercise in magic realism .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9936611652374268
+    },
+    {
+      "id": 25,
+      "text": "a distinguished and thoughtful film , marked by acute writing and a host of splendid performances .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.998854398727417
+    },
+    {
+      "id": 26,
+      "text": "if high crimes were any more generic it would have a universal product code instead of a title .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.965021550655365
+    },
+    {
+      "id": 27,
+      "text": "its rawness and vitality give it considerable punch .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9900385141372681
+    },
+    {
+      "id": 28,
+      "text": "finally , the french-produced \" read my lips \" is a movie that understands characters must come first .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9373796582221985
+    },
+    {
+      "id": 29,
+      "text": "as the movie traces mr . brown's athletic exploits , it is impossible not to be awed by the power and grace of one of the greatest natural sportsmen of modern times .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9441909790039062
+    },
+    {
+      "id": 30,
+      "text": "there was time on that second round to see the subtleties of ramsay's portrait of grief .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.8040277361869812
+    },
+    {
+      "id": 31,
+      "text": "not an objectionable or dull film ; it merely lacks everything except good intentions .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9620729088783264
+    },
+    {
+      "id": 32,
+      "text": "a psychic journey deep into the very fabric of iranian . . . life .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9947928786277771
+    },
+    {
+      "id": 33,
+      "text": "as david letterman and the onion have proven , the worst of tragedies can be fertile sources of humor , but lawrence has only a fleeting grasp of how to develop them .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9652858376502991
+    },
+    {
+      "id": 34,
+      "text": "the film flat lines when it should peak and is more missed opportunity and trifle than dark , decadent truffle .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9693765044212341
+    },
+    {
+      "id": 35,
+      "text": "while maintaining the appearance of clinical objectivity , this sad , occasionally horrifying but often inspiring film is among wiseman's warmest .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.973964273929596
+    },
+    {
+      "id": 36,
+      "text": "writer and director otar iosseliani's pleasant tale about a factory worker who escapes for a holiday in venice reveals how we all need a playful respite from the grind to refresh our souls .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.994417667388916
+    },
+    {
+      "id": 37,
+      "text": "while it would be easy to give crush the new title of two weddings and a funeral , it's a far more thoughtful film than any slice of hugh grant whimsy .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9528290629386902
+    },
+    {
+      "id": 38,
+      "text": "it's supposed to be a romantic comedy - it suffers from too much norma rae and not enough pretty woman .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9960556030273438
+    },
+    {
+      "id": 39,
+      "text": "ill-considered , unholy hokum .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.988466739654541
+    },
+    {
+      "id": 40,
+      "text": "the story may not be new , but australian director john polson , making his american feature debut , jazzes it up adroitly .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9712396860122681
+    },
+    {
+      "id": 41,
+      "text": "matthew mcconaughey tries , and fails , to control the screen with swaggering machismo and over-the-top lunacy .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9276850819587708
+    },
+    {
+      "id": 42,
+      "text": "a tasty masala .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9831147193908691
+    },
+    {
+      "id": 43,
+      "text": "what the movie lacks in action it more than makes up for in drama , suspense , revenge , and romance .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.8157585859298706
+    },
+    {
+      "id": 44,
+      "text": "the best way to hope for any chance of enjoying this film is by lowering your expectations . then lower them a bit more .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9542670845985413
+    },
+    {
+      "id": 45,
+      "text": "completely awful iranian drama . . . as much fun as a grouchy ayatollah in a cold mosque .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9876015782356262
+    },
+    {
+      "id": 46,
+      "text": "makes even the claustrophobic on-board quarters seem fun .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.7603959441184998
+    },
+    {
+      "id": 47,
+      "text": "this franchise has not spawned a single good film . the crap continues .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.986754834651947
+    },
+    {
+      "id": 48,
+      "text": "a virtual roller-coaster ride of glamour and sleaze .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.7187034487724304
+    },
+    {
+      "id": 49,
+      "text": "winds up feeling like lots of other quirky movies that try to score hipness points with young adults .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.955532431602478
+    },
+    {
+      "id": 50,
+      "text": "90 punitive minutes of eardrum-dicing gunplay , screeching-metal smashups , and flaccid odd-couple sniping .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9630222916603088
+    },
+    {
+      "id": 51,
+      "text": "not only does leblanc make one spectacularly ugly-looking broad , but he appears miserable throughout as he swaggers through his scenes .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.981521725654602
+    },
+    {
+      "id": 52,
+      "text": "by no means a slam-dunk and sure to ultimately disappoint the action fans who will be moved to the edge of their seats by the dynamic first act , it still comes off as a touching , transcendent love story .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9549051523208618
+    },
+    {
+      "id": 53,
+      "text": "apparently designed as a reverie about memory and regret , but the only thing you'll regret is remembering the experience of sitting through it .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.936916172504425
+    },
+    {
+      "id": 54,
+      "text": "[raimi's] matured quite a bit with spider-man , even though it's one of the most plain white toast comic book films you'll ever see .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9147924184799194
+    },
+    {
+      "id": 55,
+      "text": "an exceptionally acted , quietly affecting cop drama .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.991904079914093
+    },
+    {
+      "id": 56,
+      "text": "a silly , self-indulgent film about a silly , self-indulgent filmmaker .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9637266993522644
+    },
+    {
+      "id": 57,
+      "text": "the film apparently takes place in a fantasy world where people in hotel hallways recite poetry in voice-over instead of speaking to each other .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9553511738777161
+    },
+    {
+      "id": 58,
+      "text": "occasionally funny and consistently odd , and it works reasonably well as a star vehicle for zhao .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.616115152835846
+    },
+    {
+      "id": 59,
+      "text": "a rarity among recent iranian films : it's a comedy full of gentle humor that chides the absurdity of its protagonist's plight .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9899321794509888
+    },
+    {
+      "id": 60,
+      "text": "all i can say is fuhgeddaboutit .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8764871954917908
+    },
+    {
+      "id": 61,
+      "text": "essentially a collection of bits -- and they're all naughty .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.8832454681396484
+    },
+    {
+      "id": 62,
+      "text": "worth seeing once , but its charm quickly fades .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9450259804725647
+    },
+    {
+      "id": 63,
+      "text": "very stupid and annoying .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9974465370178223
+    },
+    {
+      "id": 64,
+      "text": "long time dead ? not nearly long enough .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9431529641151428
+    },
+    {
+      "id": 65,
+      "text": "an exciting and involving rock music doc , a smart and satisfying look inside that tumultuous world .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9988425374031067
+    },
+    {
+      "id": 66,
+      "text": "well , it does go on forever .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.807871401309967
+    },
+    {
+      "id": 67,
+      "text": "run , don't walk , to see this barbed and bracing comedy on the big screen .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.7442672848701477
+    },
+    {
+      "id": 68,
+      "text": "makes for a pretty unpleasant viewing experience .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9621605277061462
+    },
+    {
+      "id": 69,
+      "text": "instead of a hyperbolic beat-charged urban western , it's an unpretentious , sociologically pointed slice of life .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9519137144088745
+    },
+    {
+      "id": 70,
+      "text": "an artsploitation movie with too much exploitation and too little art .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9946998357772827
+    },
+    {
+      "id": 71,
+      "text": "is office work really as alienating as 'bartleby' so effectively makes it ?",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9581590890884399
+    },
+    {
+      "id": 72,
+      "text": "mushes the college-friends genre ( the big chill ) together with the contrivances and overwrought emotion of soap operas .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9902003407478333
+    },
+    {
+      "id": 73,
+      "text": ". . . plenty of warmth to go around , with music and laughter and the love of family .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9949049949645996
+    },
+    {
+      "id": 74,
+      "text": "not only is it a charming , funny and beautifully crafted import , it uses very little dialogue , making it relatively effortless to read and follow the action at the same time .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9673559665679932
+    },
+    {
+      "id": 75,
+      "text": ". . . a ho-hum affair , always watchable yet hardly memorable .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9601094722747803
+    },
+    {
+      "id": 76,
+      "text": "an intelligent romantic thriller of a very old-school kind of quality .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.996948778629303
+    },
+    {
+      "id": 77,
+      "text": "this romantic thriller is steeped in the atmosphere of wartime england , and ably captures the speech patterns , moral codes and ideals of the 1940s .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9912240505218506
+    },
+    {
+      "id": 78,
+      "text": "not only unfunny , but downright repellent .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9150049686431885
+    },
+    {
+      "id": 79,
+      "text": "the comedy is nonexistent .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9887781739234924
+    },
+    {
+      "id": 80,
+      "text": "a solid film . . . but more conscientious than it is truly stirring .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.6814224123954773
+    },
+    {
+      "id": 81,
+      "text": "with or without ballast tanks , k-19 sinks to a harrison ford low .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.993713915348053
+    },
+    {
+      "id": 82,
+      "text": "you're better off staying home and watching the x-files .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9685360789299011
+    },
+    {
+      "id": 83,
+      "text": "bravo reveals the true intent of her film by carefully selecting interview subjects who will construct a portrait of castro so predominantly charitable it can only be seen as propaganda .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9551928639411926
+    },
+    {
+      "id": 84,
+      "text": "overly long and worshipful bio-doc .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9670484066009521
+    },
+    {
+      "id": 85,
+      "text": "an experience so engrossing it is like being buried in a new environment .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9313346147537231
+    },
+    {
+      "id": 86,
+      "text": "bad in such a bizarre way that it's almost worth seeing , if only to witness the crazy confluence of purpose and taste .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9613493084907532
+    },
+    {
+      "id": 87,
+      "text": "seems based on ugly ideas instead of ugly behavior , as happiness was . . . hence , storytelling is far more appealing .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.6703038811683655
+    },
+    {
+      "id": 88,
+      "text": "unfolds with such a wallop of you-are-there immediacy that when the bullets start to fly , your first instinct is to duck .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9167467951774597
+    },
+    {
+      "id": 89,
+      "text": "marvelously entertaining and deliriously joyous documentary .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9993253946304321
+    },
+    {
+      "id": 90,
+      "text": "a soap-opera quality twist in the last 20 minutes . . . almost puts the kibosh on what is otherwise a sumptuous work of b-movie imagination .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9021443128585815
+    },
+    {
+      "id": 91,
+      "text": "there's no denying that burns is a filmmaker with a bright future ahead of him .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9501304030418396
+    },
+    {
+      "id": 92,
+      "text": "puts to rest any thought that the german film industry cannot make a delightful comedy centering on food .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.7781893014907837
+    },
+    {
+      "id": 93,
+      "text": "the director seems to take an unseemly pleasure in [the characters'] misery and at the same time to congratulate himself for having the guts to confront it .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8309130072593689
+    },
+    {
+      "id": 94,
+      "text": "when it really counts . . . bloody sunday connects on a visceral level that transcends language .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9577203989028931
+    },
+    {
+      "id": 95,
+      "text": "it may sound like a mere disease-of- the-week tv movie , but a song for martin is made infinitely more wrenching by the performances of real-life spouses seldahl and wollter .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9017296433448792
+    },
+    {
+      "id": 96,
+      "text": ". . . very funny , very enjoyable . . .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9985914826393127
+    },
+    {
+      "id": 97,
+      "text": "doesn't do more than expand a tv show to movie length . however , it's pleasant enough and its ecological , pro-wildlife sentiments are certainly welcome .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9183507561683655
+    },
+    {
+      "id": 98,
+      "text": "the low-budget full frontal was one of the year's murkiest , intentionally obscure and self-indulgent pictures , and solaris is its big-budget brother .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9568182229995728
+    },
+    {
+      "id": 99,
+      "text": "art-house to the core , read my lips is a genre-curling crime story that revives the free-wheeling noir spirit of old french cinema .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.996661901473999
+    },
+    {
+      "id": 100,
+      "text": "showtime is a fine-looking film with a bouncy score and a clutch of lively songs for deft punctuation .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9965589642524719
+    },
+    {
+      "id": 101,
+      "text": "schneider's mugging is relentless and his constant need to suddenly transpose himself into another character undermines the story's continuity and progression .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9922669529914856
+    },
+    {
+      "id": 102,
+      "text": "a movie that reminds us of just how exciting and satisfying the fantasy cinema can be when it's approached with imagination and flair .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9926589131355286
+    },
+    {
+      "id": 103,
+      "text": "in the wake of saving private ryan , black hawk down and we were soldiers , you are likely to be as heartily sick of mayhem as cage's war-weary marine .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8365621566772461
+    },
+    {
+      "id": 104,
+      "text": "the passions aroused by the discord between old and new cultures are set against the strange , stark beauty of the mideast desert , so lovingly and perceptively filmed that you can almost taste the desiccated air .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9904892444610596
+    },
+    {
+      "id": 105,
+      "text": "stealing harvard doesn't care about cleverness , wit or any other kind of intelligent humor .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9943161606788635
+    },
+    {
+      "id": 106,
+      "text": "the film's heady yet far from impenetrable theory suggests that russians take comfort in their closed-off nationalist reality .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.62962806224823
+    },
+    {
+      "id": 107,
+      "text": "now trimmed by about 20 minutes , this lavish three-year-old production has enough grandeur and scale to satisfy as grown-up escapism .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9379986524581909
+    },
+    {
+      "id": 108,
+      "text": "despite juliet stevenon's attempt to bring cohesion to pamela's emotional roller coaster life , it is not enough to give the film the substance it so desperately needs .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9725673198699951
+    },
+    {
+      "id": 109,
+      "text": "light years/ several warp speeds/ levels and levels of dilithium crystals better than the pitiful insurrection . which isn't to say that it's the equal of some of its predecessors .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.7682576179504395
+    },
+    {
+      "id": 110,
+      "text": "a science-fiction pastiche so lacking in originality that if you stripped away its inspirations there would be precious little left .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9867181181907654
+    },
+    {
+      "id": 111,
+      "text": "sluggishly directed by episodic tv veteran joe zwick , it's a sitcom without the snap-crackle .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9881282448768616
+    },
+    {
+      "id": 112,
+      "text": "painfully padded .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9798014163970947
+    },
+    {
+      "id": 113,
+      "text": "witty , vibrant , and intelligent .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.999504804611206
+    },
+    {
+      "id": 114,
+      "text": "leave it to the french to truly capture the terrifying angst of the modern working man without turning the film into a cheap thriller , a dumb comedy or a sappy melodrama .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9765189290046692
+    },
+    {
+      "id": 115,
+      "text": "what goes on for the 110 minutes of \" panic room \" is a battle of witlessness between a not-so-bright mother and daughter and an even less capable trio of criminals .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9838593602180481
+    },
+    {
+      "id": 116,
+      "text": "i can analyze this movie in three words : thumbs friggin' down .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9781798124313354
+    },
+    {
+      "id": 117,
+      "text": "the good thing -- the only good thing -- about extreme ops is that it's so inane that it gave me plenty of time to ponder my thanksgiving to-do list .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9795894026756287
+    },
+    {
+      "id": 118,
+      "text": "what begins as a seemingly brainless , bubbly romantic comedy becomes a cliche-drenched melodrama by mid-film and , by film's end , a feminist action fantasy .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9434866905212402
+    },
+    {
+      "id": 119,
+      "text": "strong filmmaking requires a clear sense of purpose , and in that oh-so-important category , the four feathers comes up short .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9251388907432556
+    },
+    {
+      "id": 120,
+      "text": "thurman and lewis are hilarious throughout .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9975564479827881
+    },
+    {
+      "id": 121,
+      "text": "i admired this work a lot .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.951375424861908
+    },
+    {
+      "id": 122,
+      "text": "arguably the best script that besson has written in years .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9914195537567139
+    },
+    {
+      "id": 123,
+      "text": "why come up with something even quasi-original , when you can pillage from shirley jackson , richard matheson . . . and puke up something like rose red ?",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9459839463233948
+    },
+    {
+      "id": 124,
+      "text": "nothing more than a mediocre trifle .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9980236291885376
+    },
+    {
+      "id": 125,
+      "text": "[fincher's] camera sense and assured pacing make it an above-average thriller .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9811089634895325
+    },
+    {
+      "id": 126,
+      "text": "this isn't just the cliffsnotes version of nicholas nickleby , it's the cliffsnotes with pages missing .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9795428514480591
+    },
+    {
+      "id": 127,
+      "text": "the movie fails to live up to the sum of its parts .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9986850619316101
+    },
+    {
+      "id": 128,
+      "text": "an engrossing and grim portrait of hookers : what they think of themselves and their clients .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.995763897895813
+    },
+    {
+      "id": 129,
+      "text": "10 minutes into the film you'll be white-knuckled and unable to look away .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9809294939041138
+    },
+    {
+      "id": 130,
+      "text": "spectacular in every sense of the word , even if you don' t know an orc from a uruk-hai .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9217308759689331
+    },
+    {
+      "id": 131,
+      "text": "[t]he film is never sure to make a clear point  even if it seeks to rely on an ambiguous presentation .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9844697713851929
+    },
+    {
+      "id": 132,
+      "text": "frei assembles a fascinating profile of a deeply humanistic artist who , in spite of all that he's witnessed , remains surprisingly idealistic , and retains an extraordinary faith in the ability of images to communicate the truth of the world around him .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9961044788360596
+    },
+    {
+      "id": 133,
+      "text": "that frenetic spectacle [on the tv show] has usually been leavened by a charm that's conspicuously missing from the girls' big-screen blowout .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9268904328346252
+    },
+    {
+      "id": 134,
+      "text": "the story is -- forgive me -- a little thin , and the filmmaking clumsy and rushed .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9934224486351013
+    },
+    {
+      "id": 135,
+      "text": "clever , brutal and strangely soulful movie .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9959122538566589
+    },
+    {
+      "id": 136,
+      "text": "writer/director joe carnahan's grimy crime drama is a manual of precinct cliches , but it moves fast enough to cover its clunky dialogue and lapses in logic .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.918578028678894
+    },
+    {
+      "id": 137,
+      "text": "it's a big idea , but the film itself is small and shriveled .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9829802513122559
+    },
+    {
+      "id": 138,
+      "text": "throughout , mr . audiard's direction is fluid and quick .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9894567131996155
+    },
+    {
+      "id": 139,
+      "text": "lawrence plumbs personal tragedy and also the human comedy .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.941458523273468
+    },
+    {
+      "id": 140,
+      "text": "as aimless as an old pickup skidding completely out of control on a long patch of black ice , the movie makes two hours feel like four .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9741133451461792
+    },
+    {
+      "id": 141,
+      "text": "a fine film , but it would be a lot better if it stuck to betty fisher and left out the other stories .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9032686352729797
+    },
+    {
+      "id": 142,
+      "text": "a stylish but steady , and ultimately very satisfying , piece of character-driven storytelling .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9953008890151978
+    },
+    {
+      "id": 143,
+      "text": "the plot twists give i am trying to break your heart an attraction it desperately needed .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.8447547554969788
+    },
+    {
+      "id": 144,
+      "text": "nós gosta muito de as duas torres .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.5689789652824402
+    },
+    {
+      "id": 145,
+      "text": "a captivating coming-of-age story that may also be the first narrative film to be truly informed by the wireless age .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9906920790672302
+    },
+    {
+      "id": 146,
+      "text": ". . . there's enough cool fun here to warm the hearts of animation enthusiasts of all ages .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9929272532463074
+    },
+    {
+      "id": 147,
+      "text": "mel gibson fights the good fight in vietnam in director randall wallace's flag-waving war flick with a core of decency .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9651948809623718
+    },
+    {
+      "id": 148,
+      "text": "as it abruptly crosscuts among the five friends , it fails to lend the characters' individual stories enough dramatic resonance to make us care about them .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9941731095314026
+    },
+    {
+      "id": 149,
+      "text": "here's a british flick gleefully unconcerned with plausibility , yet just as determined to entertain you .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9149444699287415
+    },
+    {
+      "id": 150,
+      "text": "if you can get past the taboo subject matter , it will be well worth your time .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.6231892108917236
+    },
+    {
+      "id": 151,
+      "text": "cherry orchard is badly edited , often awkwardly directed and suffers from the addition of a wholly unnecessary pre-credit sequence designed to give some of the characters a 'back story . '",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9970865845680237
+    },
+    {
+      "id": 152,
+      "text": "kosminsky . . . puts enough salt into the wounds of the tortured and self-conscious material to make it sting .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.5839698910713196
+    },
+    {
+      "id": 153,
+      "text": "más sarcástica , divertida y demencial que su predecesora , es un buen ejemplo de lo que es el cine de entretenimiento puro y sin complejos .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.6615169644355774
+    },
+    {
+      "id": 154,
+      "text": "it's a great american adventure and a wonderful film to bring to imax .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9988868832588196
+    },
+    {
+      "id": 155,
+      "text": "makes the case for a strong education and good teachers being more valuable in the way they help increase an average student's self-esteem , and not strictly in the knowledge imparted .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9512014985084534
+    },
+    {
+      "id": 156,
+      "text": "deuces wild treads heavily into romeo and juliet/west side story territory , where it plainly has no business going .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9636619687080383
+    },
+    {
+      "id": 157,
+      "text": "dissing a bond movie is quite like calling a dog stupid , but when it has the temerity to run over two hours , you feel like winding up with a kick .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9635661244392395
+    },
+    {
+      "id": 158,
+      "text": "the script is a disaster , with cloying messages and irksome characters .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9971044659614563
+    },
+    {
+      "id": 159,
+      "text": "the movie is dawn of the dead crossed with john carpenter's ghosts of mars , with zombies not as ghoulish as the first and trains not as big as the second .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9506411552429199
+    },
+    {
+      "id": 160,
+      "text": "focuses on joan's raging hormones and sledgehammers the audience with spanish inquisitions about her \" madness \" so much that i became mad that i wasted 123 minutes and $9 . 50 on this 21st century torture device .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8263380527496338
+    },
+    {
+      "id": 161,
+      "text": "simply and eloquently articulates the tangled feelings of particular new yorkers deeply touched by an unprecedented tragedy .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9973741769790649
+    },
+    {
+      "id": 162,
+      "text": "miyazaki has created such a vibrant , colorful world , it's almost impossible not to be swept away by the sheer beauty of his images .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9927812218666077
+    },
+    {
+      "id": 163,
+      "text": "deuces wild is an encyclopedia of cliches that shoplifts shamelessly from farewell-to-innocence movies like the wanderers and a bronx tale without cribbing any of their intelligence .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9717926979064941
+    },
+    {
+      "id": 164,
+      "text": "impostor can't think of a thing to do with these characters except have them run through dark tunnels , fight off various anonymous attackers , and evade elaborate surveillance technologies .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9124643802642822
+    },
+    {
+      "id": 165,
+      "text": "it offers little beyond the momentary joys of pretty and weightless intellectual entertainment .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9621378779411316
+    },
+    {
+      "id": 166,
+      "text": "it never fails to engage us .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.995458722114563
+    },
+    {
+      "id": 167,
+      "text": "no cliche escapes the perfervid treatment of gang warfare called ces wild .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9851745963096619
+    },
+    {
+      "id": 168,
+      "text": "i approached the usher and said that if she had to sit through it again , she should ask for a raise .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9420362114906311
+    },
+    {
+      "id": 169,
+      "text": "it's a bizarre curiosity memorable mainly for the way it fritters away its potentially interesting subject matter via a banal script , unimpressive acting and indifferent direction .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9635859131813049
+    },
+    {
+      "id": 170,
+      "text": "a simple tale of an unlikely friendship , but thanks to the gorgeous locales and exceptional lead performances , it has considerable charm .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9967105388641357
+    },
+    {
+      "id": 171,
+      "text": "a static and sugary little half-hour , after-school special about interfaith understanding , stretched out to 90 minutes .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9644832015037537
+    },
+    {
+      "id": 172,
+      "text": "a dreary movie .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.997779905796051
+    },
+    {
+      "id": 173,
+      "text": "no amount of nostalgia for carvey's glory days can disguise the fact that the new film is a lame kiddie flick and that carvey's considerable talents are wasted in it .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.98916095495224
+    },
+    {
+      "id": 174,
+      "text": "problem is , we have no idea what in creation is going on .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9860683679580688
+    },
+    {
+      "id": 175,
+      "text": "[a] devastatingly powerful and astonishingly vivid holocaust drama .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9983627200126648
+    },
+    {
+      "id": 176,
+      "text": "whenever its story isn't bogged down by idiocy involving the cia and a lost u . s . satellite , hunter -- starring irwin and his american wife/colleague , terri -- is a movie children should enjoy .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.7872381210327148
+    },
+    {
+      "id": 177,
+      "text": "a film about a young man finding god that is accessible and touching to the marrow .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9907711744308472
+    },
+    {
+      "id": 178,
+      "text": ". . . a roller-coaster ride of a movie",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.7840676307678223
+    },
+    {
+      "id": 179,
+      "text": "serving sara doesn't serve up a whole lot of laughs .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.991222620010376
+    },
+    {
+      "id": 180,
+      "text": "an original gem about an obsession with time .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9951537847518921
+    },
+    {
+      "id": 181,
+      "text": "a moody horror/thriller elevated by deft staging and the director's well-known narrative gamesmanship .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9962677359580994
+    },
+    {
+      "id": 182,
+      "text": "birot is a competent enough filmmaker , but her story has nothing fresh or very exciting about it .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9104670286178589
+    },
+    {
+      "id": 183,
+      "text": "a better title , for all concerned , might be swept under the rug .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9378630518913269
+    },
+    {
+      "id": 184,
+      "text": "the search for redemption makes for a touching love story , mainly because blanchett and ribisi compellingly tap into a spiritual aspect of their characters' suffering .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9659634232521057
+    },
+    {
+      "id": 185,
+      "text": "if there was ever a movie where the upbeat ending feels like a copout , this is the one .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9569987654685974
+    },
+    {
+      "id": 186,
+      "text": "on top of a foundering performance , [madonna's] denied her own athleticism by lighting that emphasizes every line and sag .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9750162363052368
+    },
+    {
+      "id": 187,
+      "text": "visually breathtaking , viscerally exciting , and dramatically moving , it's the very definition of epic adventure .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9991241097450256
+    },
+    {
+      "id": 188,
+      "text": "master of disguise runs for only 71 minutes and feels like three hours .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9617541432380676
+    },
+    {
+      "id": 189,
+      "text": "the art direction and costumes are gorgeous and finely detailed , and kurys' direction is clever and insightful .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.998941957950592
+    },
+    {
+      "id": 190,
+      "text": "proves mainly that south korean filmmakers can make undemanding action movies with all the alacrity of their hollywood counterparts .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.7987254858016968
+    },
+    {
+      "id": 191,
+      "text": "este é apenas mais um ( longo ) episódio do programa da mtv . a única diferença é que , desta vez , a paramount teve o mau gosto de exibi-lo nos cinemas .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.5247833728790283
+    },
+    {
+      "id": 192,
+      "text": "what's infuriating about full frontal is that it's too close to real life to make sense . what's invigorating about it is that it doesn't give a damn .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.6184733510017395
+    },
+    {
+      "id": 193,
+      "text": "beautifully shot , delicately scored and powered by a set of heartfelt performances , it's a lyrical endeavour .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9972125887870789
+    },
+    {
+      "id": 194,
+      "text": "the moral shrapnel and mental shellshock will linger long after this film has ended .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.720916748046875
+    },
+    {
+      "id": 195,
+      "text": "it remains to be seen whether statham can move beyond the crime-land action genre , but then again , who says he has to ?",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8937262892723083
+    },
+    {
+      "id": 196,
+      "text": "further proof that the epicenter of cool , beautiful , thought-provoking foreign cinema is smack-dab in the middle of dubya's axis of evil .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.7845485210418701
+    },
+    {
+      "id": 197,
+      "text": "demme finally succeeds in diminishing his stature from oscar-winning master to lowly studio hack .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9947978258132935
+    },
+    {
+      "id": 198,
+      "text": "equal parts bodice-ripper and plodding costume drama .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9311253428459167
+    },
+    {
+      "id": 199,
+      "text": "the setting is so cool that it chills the characters , reducing our emotional stake in the outcome of \" intacto's \" dangerous and seductively stylish game .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9054296016693115
+    },
+    {
+      "id": 200,
+      "text": "you walk out of the good girl with mixed emotions  disapproval of justine combined with a tinge of understanding for her actions .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9275153875350952
+    },
+    {
+      "id": 201,
+      "text": "the streets , shot by cinematographer michael ballhaus , may be as authentic as they are mean , but it is nearly impossible to care about what happens on them .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9768880605697632
+    },
+    {
+      "id": 202,
+      "text": "wow . i have not been this disappointed by a movie in a long time .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.821117103099823
+    },
+    {
+      "id": 203,
+      "text": "although occasionally static to the point of resembling a stage play , the film delivers a solid mixture of sweetness and laughs .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9972571730613708
+    },
+    {
+      "id": 204,
+      "text": "the latest adam sandler assault and possibly the worst film of the year .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9961792230606079
+    },
+    {
+      "id": 205,
+      "text": "the fact that the 'best part' of the movie comes from a 60-second homage to one of demme's good films doesn't bode well for the rest of it .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9561921954154968
+    },
+    {
+      "id": 206,
+      "text": "little more than a stylish exercise in revisionism whose point . . . is no doubt true , but serves as a rather thin moral to such a knowing fable .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8522920608520508
+    },
+    {
+      "id": 207,
+      "text": "those prone to indignation need not apply ; those susceptible to blue hilarity , step right up .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9197328090667725
+    },
+    {
+      "id": 208,
+      "text": "hollywood ending is the most disappointing woody allen movie ever . he has a great cast and a great idea . but the execution is a flop with the exception of about six gags that really work .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9514619708061218
+    },
+    {
+      "id": 209,
+      "text": "fear dot com is so rambling and disconnected it never builds any suspense .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9976736903190613
+    },
+    {
+      "id": 210,
+      "text": "a good-looking but ultimately pointless political thriller with plenty of action and almost no substance .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9899654388427734
+    },
+    {
+      "id": 211,
+      "text": "it's quaid who anchors the film with his effortless performance and that trademark grin of his -- so perfect for a ballplayer .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9895093441009521
+    },
+    {
+      "id": 212,
+      "text": "this harrowing journey into combat hell vividly captures the chaotic insanity and personal tragedies that are all too abundant when human hatred spews forth unchecked .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9750698804855347
+    },
+    {
+      "id": 213,
+      "text": "a rather tired exercise in nostalgia .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9842634797096252
+    },
+    {
+      "id": 214,
+      "text": "one regards reign of fire with awe . what a vast enterprise has been marshaled in the service of such a minute idea .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.6100471615791321
+    },
+    {
+      "id": 215,
+      "text": "it's all a rather shapeless good time . . .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.637221097946167
+    },
+    {
+      "id": 216,
+      "text": "rarely has sex on screen been so aggressively anti-erotic .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8171259164810181
+    },
+    {
+      "id": 217,
+      "text": "contradicts everything we've come to expect from movies nowadays . instead of simply handling conventional material in a conventional way , secretary takes the most unexpected material and handles it in the most unexpected way .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9868757724761963
+    },
+    {
+      "id": 218,
+      "text": "a competent , unpretentious entertainment destined to fill the after-school slot at shopping mall theaters across the country .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9665837287902832
+    },
+    {
+      "id": 219,
+      "text": "it's not original enough .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9966281056404114
+    },
+    {
+      "id": 220,
+      "text": "the plan to make enough into an inspiring tale of survival wrapped in the heart-pounding suspense of a stylish psychological thriller' has flopped as surely as a soufflé gone wrong .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9848595261573792
+    },
+    {
+      "id": 221,
+      "text": "stealing harvard will dip into your wallet , swipe 90 minutes of your time , and offer you precisely this in recompense : a few early laughs scattered around a plot as thin as it is repetitious .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9401217699050903
+    },
+    {
+      "id": 222,
+      "text": "that old adage about women being unknowable gets an exhilarating new interpretation in morvern callar .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9744765758514404
+    },
+    {
+      "id": 223,
+      "text": "it's not that kung pow isn't funny some of the time -- it just isn't any funnier than bad martial arts movies are all by themselves , without all oedekerk's impish augmentation .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9409798979759216
+    },
+    {
+      "id": 224,
+      "text": "but buying into sham truths and routine \" indie \" filmmaking , freundlich has made just another safe movie . it's not horrible , just horribly mediocre .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.977058470249176
+    },
+    {
+      "id": 225,
+      "text": "festers in just such a dungpile that you'd swear you were watching monkeys flinging their feces at you .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9713809490203857
+    },
+    {
+      "id": 226,
+      "text": "there is nothing funny in this every-joke-has- been-told-a- thousand-times- before movie .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9920974969863892
+    },
+    {
+      "id": 227,
+      "text": "directors brett morgen and nanette burstein have put together a bold biographical fantasia .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9870316386222839
+    },
+    {
+      "id": 228,
+      "text": "without resorting to camp or parody , haynes ( like sirk , but differently ) has transformed the rhetoric of hollywood melodrama into something provocative , rich , and strange .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9780438542366028
+    },
+    {
+      "id": 229,
+      "text": "warm and exotic .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9991908669471741
+    },
+    {
+      "id": 230,
+      "text": "i'm not exactly sure what this movie thinks it is about .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9595650434494019
+    },
+    {
+      "id": 231,
+      "text": "the kids in the audience at the preview screening seemed bored , cheering the pratfalls but little else ; their parents , wise folks that they are , read books .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9729740619659424
+    },
+    {
+      "id": 232,
+      "text": "engrossing and affecting , if ultimately not quite satisfying .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9712129235267639
+    },
+    {
+      "id": 233,
+      "text": "its strengths and weaknesses play off each other virtually to a stand-off , with the unfortunate trump card being the dreary mid-section of the film .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9077790975570679
+    },
+    {
+      "id": 234,
+      "text": "inconsequential road-and-buddy pic .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9823665618896484
+    },
+    {
+      "id": 235,
+      "text": "there ought to be a directing license , so that ed burns can have his revoked .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9735427498817444
+    },
+    {
+      "id": 236,
+      "text": "this miserable excuse of a movie runs on empty , believing flatbush machismo will get it through .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.997538685798645
+    },
+    {
+      "id": 237,
+      "text": "despite a performance of sustained intelligence from stanford and another of subtle humour from bebe neuwirth , as an older woman who seduces oscar , the film founders on its lack of empathy for the social milieu - rich new york intelligentsia - and its off",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8721723556518555
+    },
+    {
+      "id": 238,
+      "text": "despite its visual virtuosity , 'naqoyqatsi' is banal in its message and the choice of material to convey it .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9710564613342285
+    },
+    {
+      "id": 239,
+      "text": "this new zealand coming-of-age movie isn't really about anything . when it's this rich and luscious , who cares ?",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.8964669704437256
+    },
+    {
+      "id": 240,
+      "text": "nearly every attempt at humor here is doa .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9495457410812378
+    },
+    {
+      "id": 241,
+      "text": "narratively , trouble every day is a plodding mess .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9927492141723633
+    },
+    {
+      "id": 242,
+      "text": "a sentimental hybrid that could benefit from the spice of specificity .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.5165628790855408
+    },
+    {
+      "id": 243,
+      "text": "kapur's contradictory feelings about his material result in a movie that works against itself .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9612469673156738
+    },
+    {
+      "id": 244,
+      "text": "the kind of film that leaves you scratching your head in amazement over the fact that so many talented people could participate in such an ill-advised and poorly executed idea .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9852108359336853
+    },
+    {
+      "id": 245,
+      "text": "while the transgressive trappings ( especially the frank sex scenes ) ensure that the film is never dull , rodrigues's beast-within metaphor is ultimately rather silly and overwrought , making the ambiguous ending seem goofy rather than provocative .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9611126780509949
+    },
+    {
+      "id": 246,
+      "text": "it's about issues most adults have to face in marriage and i think that's what i liked about it -- the real issues tucked between the silly and crude storyline .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9004337191581726
+    },
+    {
+      "id": 247,
+      "text": "an occasionally funny , but overall limp , fish-out-of-water story .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.9842497706413269
+    },
+    {
+      "id": 248,
+      "text": "terry is a sort of geriatric dirty harry , which will please eastwood's loyal fans -- and suits the story , wherein our hero must ride roughshod over incompetent cops to get his man .",
+      "gold_label": "POSITIVE",
+      "predicted_label": "POSITIVE",
+      "score": 0.9667729735374451
+    },
+    {
+      "id": 249,
+      "text": "though the film is well-intentioned , one could rent the original and get the same love story and parable .",
+      "gold_label": "NEGATIVE",
+      "predicted_label": "NEGATIVE",
+      "score": 0.8588371872901917
+    }
+  ]
+}

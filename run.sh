@@ -27,7 +27,9 @@ $PYTHON src/train.py \
   --tokenizer_type char \
   --dataset_path data/dataset1.csv \
   --model_save_path models/model2 \
-  --num_train_epochs 5
+  --num_train_epochs 30 \
+  --batch_size 16 \
+  --learning_rate 1e-4
 
 echo "=== 3) Fine-tuning Model3 (distilbert-sst2) ==="
 $PYTHON src/fine_tune.py \
